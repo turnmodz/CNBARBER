@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CN CORTZ - Barbearia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --black: #0a0a0a;
+            --black-light: #151515;
+            --gray: #1f1f1f;
+            --white: #f5f5f5;
+            --red: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-razor {
+            font-size: 4rem;
+            animation: shake 1.5s infinite;
+        }
+        @keyframes shake {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .loader-text {
+            margin-top: 1rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--gray);
+            margin-top: 1.5rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .loader-progress {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            animation: load 1.5s forwards;
+        }
+        @keyframes load { to { width: 100%; } }
+
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23111" width="100" height="100"/></svg>');
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stripes {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 5%;
+            width: 60px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--gold),
+                var(--gold) 10px,
+                var(--black) 10px,
+                var(--black) 20px
+            );
+            opacity: 0.8;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+        }
+        .logo span { color: var(--white); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 100;
+        }
+        .menu-toggle div {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+        .hero-content h2 {
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        .btn-main {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+ }
+        .btn-main:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            margin-left: 1rem;
+        }
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        section { padding: 5rem 5%; position: relative; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+        }
+        .section-title p {
+            color: #888;
+            font-size: 1.05rem;
+        }
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 1.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--black-light);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.1);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        .service-time {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Oswald', sans-serif;
+        }
+        .service-card p {
+            color: #888;
+            font-size: 0.95rem;
+            margin: 0.8rem 0;
+        }
+        .service-card.selected {
+            border-color: var(--gold);
+            background: linear-gradient(180deg, #1a1500, #151515);
+            box-shadow: 0 0 30px rgba(212,175,55,0.15);
+        }
+        .select-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s;
+        }
+        .service-card.selected .select-badge { opacity: 1; transform: scale(1); }
+
+        .booking-section {
+            background: linear-gradient(180deg, var(--black), #0e0e0e);
+        }
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--black-light);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 3rem;
+            position: relative;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-family: 'Oswald', sans-serif;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-btn:active { transform: scale(0.98); }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        .time-slot {
+            padding: 0.7rem 1.2rem;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: var(--white);
+        }
+        .time-slot:hover { border-color: var(--gold); color: var(--gold); }
+        .time-slot.selected {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+        .time-slot.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .admin-panel {
+            background: var(--gray);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 1px solid #444;
+            display: none;
+        }
+        .admin-panel.active { display: block; }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-nav-btn {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .appointments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .appointment-item {
+            background: var(--black-light);
+            border: 1px solid #444;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            transition: all 0.3s;
+            border-left: 4px solid var(--gold);
+        }
+        .appointment-item:hover { border-color: var(--gold); }
+        .appointment-item.done { opacity: 0.5; border-left-color: #555; }
+        .appointment-info h4 { margin-bottom: 0.3rem; font-size: 1.1rem; }
+        .appointment-info p {
+            color: #888;
+            font-size: 0.9rem;
+            margin: 0.15rem 0;
+        }
+        .appointment-info .tag {
+            display: inline-block;
+            background: rgba(212,175,55,0.15);
+            color: var(--gold);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+        .appointment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn-small {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-done { background: #2ecc71; color: white; }
+        .btn-delete { background: var(--red); color: white; }
+        .btn-whatsapp { background: #25D366; color: white; }
+
+        .summary-box {
+            background: rgba(212,175,55,0.05);
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .summary-box h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+            font-size: 0.95rem;
+        }
+        .summary-row:last-child { border-bottom: none; font-weight: 700; color: var(--gold); }
+        .summary-row span:first-child { color: #aaa; }
+
+        .hidden-admin-trigger {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+            transition: transform 0.3s;
+            font-size: 1.3rem;
+        }
+        .hidden-admin-trigger:hover { transform: scale(1.1); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--black-light);
+            border: 1px solid #444;
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-content h3 { margin-bottom: 1rem; color: var(--gold); }
+        .modal-content input {
+            width: 100%;
+            padding: 1rem;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            margin: 1rem 0;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-buttons button { flex: 1; padding: 0.8rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; text-transform: uppercase; font-family: 'Oswald', sans-serif; }
+        .btn-confirm { background: var(--gold); color: var(--black); }
+        .btn-cancel { background: #444; color: white; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 70%; height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                border-left: 1px solid #333;
+                transition: right 0.3s;
+ z-index: 50;
+            }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: flex; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .btn-outline { margin-left: 0; margin-top: 1rem; }
+            .booking-container { padding: 2rem 1.5rem; }
+            .stripes { width: 40px; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #666;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+        }
+        footer strong { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-razor">✂️</div>
+        <div class="loader-text">CN CORTZ</div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <header id="inicio">
+        <div class="stripes"></div>
+        <nav>
+            <a href="#" class="logo">CN <span>CORTZ</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#agendar">Agendar</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#" onclick="openAdminModal(); return false;">Área do Barbeiro</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <div></div><div></div><div></div>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content fade-in">
+                <h2>Estilo & Tradição</h2>
+                <h1>CN CORTZ</h1>
+                <p>Agende seu horário com facilidade e receba atendimento de primeira. Experiência única, corte perfeito.</p>
+                <div>
+                    <a href="#agendar" class="btn-main">Agendar Horário</a>
+                    <a href="#servicos" class="btn-main btn-outline">Ver Serviços</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="servicos">
+        <div class="section-title fade-in">
+            <div class="divider"></div>
+            <h2>Nossos Serviços</h2>
+            <p>Selecione o serviço desejado e escolha o melhor horário para você</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <section class="booking-section" id="agendar">
+        <div class="section-title fade-in">
+            <div class="divider"></div>
+            <h2>Agendamento</h2>
+            <p>Preencha os dados e envie seu agendamento direto para o WhatsApp</p>
+        </div>
+
+        <div class="booking-container fade-in">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="clientName">Nome Completo</label>
+                    <input type="text" id="clientName" placeholder="Seu nome" oninput="updateSummary()">
+ </div>
+                <div class="form-group">
+                    <label for="clientPhone">Telefone</label>
+                    <input type="tel" id="clientPhone" placeholder="(18) 99999-9999" oninput="formatPhone(this); updateSummary()">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="apptDate">Data</label>
+                    <input type="date" id="apptDate" onchange="updateTimeSlots(); updateSummary()">
+                </div>
+                <div class="form-group">
+                    <label>Horário Disponível</label>
+                    <div class="time-slots" id="timeSlots">
+                        <p style="color:#888; font-size:0.9rem;">Selecione uma data para ver os horários</p>
+                    </div>
+                    <input type="hidden" id="apptTime">
+ </div>
+            </div>
+
+            <div class="summary-box" id="summaryBox" style="display:none;">
+                <h4>📋 Resumo do Agendamento</h4>
+                <div class="summary-row">
+                    <span>Serviço</span>
+                    <span id="sumService">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Data</span>
+                    <span id="sumDate">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Horário</span>
+                    <span id="sumTime">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Valor Estimado</span>
+                    <span id="sumPrice">-</span>
+                </div>
+            </div>
+
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Enviar Agendamento pelo WhatsApp
+            </button>
+            <p style="text-align:center; margin-top:1rem; color:#666; font-size:0.85rem;">
+                Você será redirecionado para o WhatsApp para confirmar com o barbeiro.
+            </p>
+        </div>
+
+        <div class="booking-container admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <div>
+                    <h3>Área do Barbeiro</h3>
+                    <p style="color:#888; font-size:0.9rem;">Gerencie seus agendamentos</p>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="admin-nav-btn" onclick="clearAllDone()">Limpar Concluídos</button>
+                    <button class="admin-nav-btn" onclick="clearAllAppointments()" style="background:var(--red);color:white;">Limpar Tudo</button>
+                    <button class="admin-nav-btn" onclick="closeAdmin()">Sair</button>
+                </div>
+            </div>
+            <div class="appointments-list" id="appointmentsList">
+                <p style="color:#666; text-align:center; padding:2rem;">Nenhum agendamento até o momento.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" style="text-align:center;">
+        <div class="section-title fade-in">
+            <div class="divider"></div>
+            <h2>Onde Estamos</h2>
+            <p>CN CORTZ - Barbearia</p>
+        </div>
+        <div class="fade-in" style="max-width:600px; margin:0 auto;">
+            <p style="color:#aaa; margin-bottom:1.5rem;">Funcionamos de segunda a sábado. Agende seu horário e venha ficar no estilo!</p>
+            <p style="font-size:1.3rem; color:var(--gold); font-weight:700; margin-bottom:0.5rem;">📍 Endereço</p>
+            <p style="color:#888; margin-bottom:2rem;">Sua cidade - SP</p>
+            <p style="font-size:1.3rem; color:var(--gold); font-weight:700; margin-bottom:0.5rem;">📞 Contato</p>
+            <p style="color:#888;">(18) 9 99657-1805</p>
+            <br>
+            <a href="https://wa.me/55189996571805" class="btn-main" style="display:inline-flex; align-items:center; gap:0.5rem;" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Falar pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>CN CORTZ</strong> - Estilo que não sai de moda.</p>
+        <p style="margin-top:0.5rem;">&copy;2026 - Todos os direitos reservados.</p>
+    </footer>
+
+    <div class="hidden-admin-trigger" onclick="openAdminModal()" title="Área do Barbeiro">🔒</div>
+
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h3>Área do Barbeiro</h3>
+            <p style="color:#888; font-size:0.9rem; margin-bottom:0.5rem;">Digite a senha de acesso</p>
+            <input type="password" id="adminPass" placeholder="******" maxlength="10">
+            <p style="color:var(--red); font-size:0.85rem; margin-top:0.5rem; display:none;" id="passError">Senha incorreta</p>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeAdminModal()">Cancelar</button>
+                <button class="btn-confirm" onclick="checkAdminPass()">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BARBER_PHONE = '55189996571805';
+        const ADMIN_PASSWORD = 'cncortz';
+
+        const services = [
+            { id: 1, name: 'Corte de Cabelo', icon: '💇‍♂️', price: 35, time: '30 min', desc: 'Corte social ou degradê com acabamento perfeito' },
+            { id: 2, name: 'Barba Completa', icon: '🧔', price: 30, time: '25 min', desc: 'Barba com toalha quente, navalha e produtos' },
+            { id: 3, name: 'Corte + Barba', icon: '✨', price: 60, time: '50 min', desc: 'Combo completo: cabelo e barba com o melhor preço' },
+            { id: 4, name: 'Sobrancelha', icon: '👁️', price: 15, time: '15 min', desc: 'Design e limpeza de sobrancelha masculina' },
+            { id: 5, name: 'Pigmentação', icon: '🎨', price: 25, time: '20 min', desc: 'Pigmentação de barba ou cabelo para realce visual' },
+            { id: 6, name: 'Hidratação', icon: '💆‍♂️', price: 40, time: '35 min', desc: 'Hidratação capilar profunda com produtos premium' }
+        ];
+
+        let selectedService = null;
+        let selectedTime = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1600);
+
+            renderServices();
+            setMinDate();
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('apptDate').value = today;
+            updateTimeSlots();
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = services.map(s => `
+                <div class="service-card" id="service-${s.id}" onclick="selectService(${s.id})">
+                    <span class="select-badge">SELECIONADO</span>
+                    <div class="service-icon">${s.icon}</div>
+                    <h3>${s.name}</h3>
+                    <div class="service-time">⏱️ ${s.time}</div>
+                    <p>${s.desc}</p>
+                    <div class="service-price">R$ ${s.price.toFixed(2)}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectService(id) {
+            selectedService = services.find(s => s.id === id);
+            document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById(`service-${id}`).classList.add('selected');
+            updateSummary();
+        }
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('apptDate').setAttribute('min', today);
+        }
+
+        function formatPhone(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 7) {
+                v = `(${v.slice(0,2)}) ${v.slice(2,3)} ${v.slice(3,7)}-${v.slice(7,11)}`;
+            } else if (v.length > 2) {
+                v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+            } else if (v.length > 0) {
+                v = `(${v}`;
+            }
+            input.value = v;
+        }
+
+        function updateTimeSlots() {
+            const dateInput = document.getElementById('apptDate').value;
+            const container = document.getElementById('timeSlots');
+            
+            if (!dateInput) {
+                container.innerHTML = '<p style="color:#888; font-size:0.9rem;">Selecione uma data para ver os horários</p>';
+                return;
+            }
+
+            const booked = getAppointmentsForDate(dateInput).map(a => a.time);
+            const times = [
+                '09:00','09:30','10:00','10:30','11:00','11:30',
+                '13:00','13:30','14:00','14:30','15:00','15:30',
+                '16:00','16:30','17:00','17:30','18:00','18:30','19:00'
+ ];
+
+            container.innerHTML = times.map(t => {
+                const isBooked = booked.includes(t);
+                const cls = isBooked ? 'time-slot disabled' : (selectedTime === t ? 'time-slot selected' : 'time-slot');
+                const click = isBooked ? '' : `onclick="selectTime('${t}')"`;
+                return `<div class="${cls}" ${click}>${t}</div>`;
+            }).join('');
+        }
+
+        function selectTime(time) {
+            selectedTime = time;
+            document.getElementById('apptTime').value = time;
+            updateTimeSlots();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const name = document.getElementById('clientName').value;
+            const date = document.getElementById('apptDate').value;
+            const time = selectedTime;
+            const service = selectedService;
+
+            if (service && date && time) {
+                document.getElementById('summaryBox').style.display = 'block';
+                document.getElementById('sumService').textContent = service.name;
+                document.getElementById('sumDate').textContent = formatDateBR(date);
+                document.getElementById('sumTime').textContent = time;
+                document.getElementById('sumPrice').textContent = `R$ ${service.price.toFixed(2)}`;
+            } else {
+                document.getElementById('summaryBox').style.display = 'none';
+            }
+        }
+
+        function formatDateBR(dateStr) {
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function getAppointments() {
+            return JSON.parse(localStorage.getItem('cncortz_agendamentos') || '[]');
+        }
+
+        function saveAppointment(apt) {
+            const list = getAppointments();
+            list.push(apt);
+            localStorage.setItem('cncortz_agendamentos', JSON.stringify(list));
+            refreshAdminList();
+        }
+
+        function getAppointmentsForDate(dateStr) {
+            return getAppointments().filter(a => a.date === dateStr && a.status !== 'done');
+        }
+
+        function refreshAdminList() {
+            const container = document.getElementById('appointmentsList');
+            const list = getAppointments();
+            
+            if (list.length === 0) {
+                container.innerHTML = '<p style="color:#666; text-align:center; padding:2rem;">Nenhum agendamento até o momento.</p>';
+                return;
+            }
+
+            list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            container.innerHTML = list.map((a, idx) => `
+                <div class="appointment-item ${a.status === 'done' ? 'done' : ''}" data-idx="${idx}">
+                    <div class="appointment-info">
+                        <h4>${a.clientName}</h4>
+                        <p>📞 ${a.clientPhone}</p>
+                        <p>📅 ${formatDateBR(a.date)} às ${a.time}</p>
+                        <span class="tag">${a.service} - R$ ${a.price}</span>
+                    </div>
+                    <div class="appointment-actions">
+                        ${a.status !== 'done' ? `<button class="btn-small btn-whatsapp" onclick="contactClient('${a.clientPhone}')">WhatsApp</button>` : ''}
+                        ${a.status !== 'done' ? `<button class="btn-small btn-done" onclick="markDone(${idx})">Concluir</button>` : ''}
+                        <button class="btn-small btn-delete" onclick="deleteAppointment(${idx})">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function markDone(idx) {
+            const list = getAppointments();
+            list[idx].status = 'done';
+            localStorage.setItem('cncortz_agendamentos', JSON.stringify(list));
+            refreshAdminList();
+            updateTimeSlots();
+        }
+
+        function deleteAppointment(idx) {
+            const list = getAppointments();
+            list.splice(idx, 1);
+            localStorage.setItem('cncortz_agendamentos', JSON.stringify(list));
+            refreshAdminList();
+            updateTimeSlots();
+        }
+
+        function clearAllDone() {
+            const list = getAppointments().filter(a => a.status !== 'done');
+            localStorage.setItem('cncortz_agendamentos', JSON.stringify(list));
+            refreshAdminList();
+            updateTimeSlots();
+        }
+
+        function clearAllAppointments() {
+            if (confirm('Tem certeza que deseja apagar TODOS os agendamentos?')) {
+                localStorage.removeItem('cncortz_agendamentos');
+                refreshAdminList();
+                updateTimeSlots();
+            }
+        }
+
+        function contactClient(phone) {
+            const clean = '55' + phone.replace(/\D/g, '');
+            window.open(`https://wa.me/${clean}`, '_blank');
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const date = document.getElementById('apptDate').value;
+            const time = selectedTime;
+
+            if (!name) { alert('Por favor, informe seu nome.'); return; }
+            if (!phone || phone.replace(/\D/g, '').length < 10) { alert('Por favor, informe um telefone válido.'); return; }
+            if (!selectedService) { alert('Por favor, selecione um serviço.'); return; }
+            if (!date) { alert('Por favor, selecione uma data.'); return; }
+            if (!time) { alert('Por favor, selecione um horário.'); return; }
+
+            const appointment = {
+                clientName: name,
+                clientPhone: phone,
+                service: selectedService.name,
+                price: selectedService.price.toFixed(2),
+                date: date,
+                time: time,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            saveAppointment(appointment);
+
+            const message = `*Novo Agendamento - CN CORTZ*%0A%0A` +
+                `*Cliente:* ${name}%0A` +
+                `*Telefone:* ${phone}%0A` +
+                `*Serviço:* ${selectedService.name}%0A` +
+                `*Data:* ${formatDateBR(date)}%0A` +
+                `*Horário:* ${time}%0A` +
+                `*Valor:* R$ ${selectedService.price.toFixed(2)}%0A%0A` +
+                `_Agendamento realizado pelo site CN CORTZ_`;
+
+            window.open(`https://wa.me/${BARBER_PHONE}?text=${message}`, '_blank');
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('active');
+            document.getElementById('passError').style.display = 'none';
+            document.getElementById('adminPass').value = '';
+            setTimeout(() => document.getElementById('adminPass').focus(), 100);
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function checkAdminPass() {
+            const input = document.getElementById('adminPass').value;
+            if (input === ADMIN_PASSWORD) {
+                closeAdminModal();
+                openAdminPanel();
+            } else {
+                document.getElementById('passError').style.display = 'block';
+                document.getElementById('adminPass').value = '';
+                setTimeout(() => document.getElementById('adminPass').focus(), 100);
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            refreshAdminList();
+            document.querySelector('.hidden-admin-trigger').style.display = 'none';
+            document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.querySelector('.hidden-admin-trigger').style.display = 'flex';
+        }
+
+        document.getElementById('adminPass').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkAdminPass();
+        });
+
+        document.getElementById('adminModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAdminModal();
+        });
+    </script>
+</body>
+</html>
